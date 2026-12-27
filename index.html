@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Devil Trials - শয়তানের পরীক্ষা: ১০ স্তরের কঠিন প্ল্যাটফর্মার গেম।">
+  <meta name="theme-color" content="#07050f">
+  <title>Devil Trials · শয়তানের পরীক্ষা</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body data-mode="menu">
+  <canvas id="stage" aria-label="খেলার মাঠ"></canvas>
+
+  <header class="hud" id="hud">
+    <div class="hud-left">
+      <div class="pill"><span class="pill-k">স্তর</span><b id="hLevel">-</b></div>
+      <div class="pill pill-wide"><span class="pill-k">নাম</span><b id="hName">-</b></div>
+    </div>
+    <div class="hud-right">
+      <div class="pill"><span class="pill-k">মৃত্যু</span><b id="hDeaths">0</b></div>
+      <div class="pill"><span class="pill-k">সময়</span><b id="hTime">0:00</b></div>
+      <button class="icon-btn" data-action="pause" aria-label="বিরতি">II</button>
+    </div>
+  </header>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <!-- মেনু -->
+  <section class="screen" data-screen="menu" aria-label="মূল মেনু">
+    <div class="glass card">
+      <p class="eyebrow">১০ স্তর · কোনো চেকপয়েন্ট নেই</p>
+      <h1 class="logo"><span>DEVIL</span><span>TRIALS</span></h1>
+      <p class="lead">শয়তানের প্রতিটি ফাঁদ প্রস্তুত। তুমি কি এগোতে পারবে?</p>
+      <div class="stack">
+        <button class="btn btn-primary" data-action="play">খেলা শুরু</button>
+        <button class="btn" data-action="levels">স্তর নির্বাচন</button>
+        <button class="btn" data-action="settings">সেটিংস</button>
+      </div>
+      <div class="keys">
+        <kbd>←</kbd> <kbd>→</kbd> সরো &nbsp;·&nbsp; <kbd>Space</kbd> / <kbd>↑</kbd> লাফ<br>
+        <kbd>R</kbd> স্তর রিস্টার্ট &nbsp;·&nbsp; <kbd>P</kbd> বিরতি
+      </div>
+    </div>
+  </section>
+
+  <!-- স্তর নির্বাচন -->
+  <section class="screen" data-screen="levels" aria-label="স্তর নির্বাচন">
+    <div class="glass card wide">
+      <header class="card-head">
+        <h2>স্তর নির্বাচন</h2>
+        <button class="btn ghost" data-action="menu">← ফিরে যান</button>
+      </header>
+      <div id="levelGrid" class="level-grid"></div>
+    </div>
+  </section>
+
+  <!-- সেটিংস -->
+  <section class="screen" data-screen="settings" aria-label="সেটিংস">
+    <div class="glass card">
+      <h2>সেটিংস</h2>
+      <div class="settings">
+        <label class="toggle"><span>শব্দ</span>
+          <input type="checkbox" id="optSound"><i aria-hidden="true"></i></label>
+        <label class="toggle"><span>স্ক্রিন কাঁপুনি</span>
+          <input type="checkbox" id="optShake"><i aria-hidden="true"></i></label>
+      </div>
+      <div class="stack-row">
+        <button class="btn danger" data-action="reset">অগ্রগতি মুছুন</button>
+        <button class="btn ghost" data-action="menu">← ফিরে যান</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- বিরতি -->
+  <section class="screen" data-screen="pause" aria-label="বিরতি">
+    <div class="glass card">
+      <h2>বিরতি</h2>
+      <p class="lead">খেলা থামানো আছে। সময় বাড়ছে না।</p>
+      <div class="stack-row">
+        <button class="btn btn-primary" data-action="resume">চালিয়ে যাও</button>
+        <button class="btn" data-action="restart">স্তর রিস্টার্ট</button>
+        <button class="btn ghost" data-action="quit">মেনুতে ফিরুন</button>
+      </div>
+      <p class="keys"><kbd>Space</kbd> বা <kbd>P</kbd> দিয়ে চালিয়ে যাও</p>
+    </div>
+  </section>
+
+  <!-- স্তর পার -->
+  <section class="screen" data-screen="win" aria-label="স্তর পার">
+    <div class="glass card">
+      <p class="eyebrow">স্তর সম্পন্ন</p>
+      <h2 id="wTitle" class="title-sm">শয়তান একটু রেগে গেছে...</h2>
+      <div class="stats">
+        <div class="stat"><small>এই স্তরে মৃত্যু</small><b id="wDeaths">0</b></div>
+        <div class="stat"><small>সেরা</small><b id="wBest">-</b></div>
+        <div class="stat"><small>পরের স্তর</small><b id="wNext">-</b></div>
+      </div>
+      <div class="stack-row">
+        <button class="btn btn-primary" data-action="next">পরের স্তর</button>
+        <button class="btn ghost" data-action="menu">মেনু</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- সব স্তর শেষ -->
+  <section class="screen" data-screen="done" aria-label="খেলা শেষ">
+    <div class="glass card">
+      <p class="eyebrow">চূড়ান্ত বিজয়</p>
+      <h2 class="title-sm">শয়তান হেরেছে!</h2>
+      <div class="stats">
+        <div class="stat"><small>মোট সময়</small><b id="dTime">0:00</b></div>
+        <div class="stat"><small>মোট মৃত্যু</small><b id="dDeaths">0</b></div>
+        <div class="stat"><small>রায়</small><b id="dVerdict" class="small">-</b></div>
+      </div>
+      <div class="stack-row">
+        <button class="btn btn-primary" data-action="again">আবার শুরু করো</button>
+        <button class="btn ghost" data-action="menu">মেনু</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

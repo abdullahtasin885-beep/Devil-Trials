@@ -1,0 +1,25 @@
+/* ডিজাইন টোকেন: রং, স্পেসিং, ছায়া। পুরো গেমের একটাই উৎস। */
+:root {
+  --bg-0: #07050f;
+  --ink: #f5f0fb;
+  --ink-2: #b9b0d4;
+  --ink-3: #7f77a0;
+  --accent: #ff4d6d;
+  --accent-2: #ffb36b;
+  --gold: #ffd27a;
+  --cyan: #7fe9ff;
+  --ok: #6ee7b7;
+  --glass: rgba(18, 12, 36, .62);
+  --glass-line: rgba(255, 255, 255, .12);
+  --r-md: 16px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --shadow-lg: 0 40px 90px rgba(0, 0, 0, .6);
+  --font: system-ui, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
